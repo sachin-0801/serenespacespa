@@ -1,0 +1,40 @@
+.wishlist-page {
+    min-height: 100vh;
+    background: var(--cream);
+}
+
+.wishlist-page__header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 100px 0 40px;
+}
+
+.wishlist-page__body {
+    padding: 40px 24px 80px;
+}
+
+.wishlist-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 100px 24px;
+    text-align: center;
+}
+
+.wishlist-empty__icon {
+    font-size: 3.5rem;
+}
+
+.wishlist-empty h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+
+.wishlist-empty p {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    max-width: 300px;
+    line-height: 1.65;
+}

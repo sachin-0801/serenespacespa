@@ -1,0 +1,232 @@
+.spa-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--white);
+    position: relative;
+}
+
+/* Image */
+.spa-card__image-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 220px;
+    flex-shrink: 0;
+}
+
+.spa-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.spa-card:hover .spa-card__image {
+    transform: scale(1.06);
+}
+
+.spa-card__image-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-card);
+    pointer-events: none;
+}
+
+/* Price badge */
+.spa-card__price-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 5px 12px;
+    background: rgba(249, 245, 239, 0.92);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-full);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--mocha);
+    letter-spacing: 0.03em;
+}
+
+/* Wishlist heart button */
+.spa-card__wishlist-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: all var(--transition-base);
+}
+
+.spa-card__wishlist-btn:hover {
+    background: var(--white);
+    color: #e07b7b;
+    transform: scale(1.1);
+}
+
+.spa-card__wishlist-btn.wishlisted {
+    color: #e07b7b;
+    background: rgba(255, 255, 255, 0.95);
+    animation: heartPulse 0.35s ease;
+}
+
+@keyframes heartPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.35);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Rating */
+.spa-card__rating-badge {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: rgba(44, 34, 32, 0.75);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--cream);
+}
+
+.spa-card__rating-badge .star {
+    color: #f5c842;
+}
+
+.reviews-count {
+    font-weight: 400;
+    opacity: 0.75;
+    font-size: 0.68rem;
+}
+
+/* Content */
+.spa-card__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 22px 22px;
+    gap: 14px;
+}
+
+.spa-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.spa-card__name {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 5px;
+}
+
+.spa-card__location {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Tags */
+.spa-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* Description */
+.spa-card__description {
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    flex: 1;
+}
+
+/* Actions */
+.spa-card__actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.spa-card__book-btn {
+    flex: 1;
+    font-size: 0.85rem;
+    padding: 11px 20px;
+    transition: all var(--transition-base);
+}
+
+.spa-card__book-btn.success {
+    background: linear-gradient(135deg, #72b582 0%, #4a9460 100%);
+}
+
+.spa-card__save-btn {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    padding: 11px 18px;
+}
+
+.spa-card__save-btn.saved {
+    background: rgba(224, 123, 123, 0.1);
+    border-color: #e07b7b;
+    color: #e07b7b;
+}
+
+/* Toast */
+.spa-card__toast {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gradient-sage);
+    color: var(--white);
+    padding: 8px 20px;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: var(--shadow-md);
+    animation: toastIn 0.3s ease;
+    z-index: 10;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}

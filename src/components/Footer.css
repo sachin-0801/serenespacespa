@@ -1,0 +1,116 @@
+.footer {
+    background: var(--text-primary);
+    color: rgba(249, 245, 239, 0.85);
+    padding: 72px 0 0;
+    margin-top: auto;
+}
+
+.footer__inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer__logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cream);
+    text-decoration: none;
+    margin-bottom: 16px;
+}
+
+.footer__logo span {
+    color: var(--sage-light);
+}
+
+.footer__tagline {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    opacity: 0.65;
+    max-width: 260px;
+    margin-bottom: 24px;
+}
+
+.footer__socials {
+    display: flex;
+    gap: 12px;
+}
+
+.footer__social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(249, 245, 239, 0.7);
+    text-decoration: none;
+    transition: all var(--transition-base);
+}
+
+.footer__social:hover {
+    background: var(--sage-dark);
+    border-color: var(--sage-dark);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.footer__links-heading {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 20px;
+}
+
+.footer__links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer__links a {
+    font-size: 0.88rem;
+    color: rgba(249, 245, 239, 0.6);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.footer__links a:hover {
+    color: var(--sage-light);
+    padding-left: 4px;
+}
+
+.footer__bottom {
+    padding: 24px;
+    text-align: center;
+    font-size: 0.78rem;
+    opacity: 0.45;
+}
+
+@media (max-width: 900px) {
+    .footer__inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+    }
+
+    .footer__brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 500px) {
+    .footer__inner {
+        grid-template-columns: 1fr;
+    }
+}

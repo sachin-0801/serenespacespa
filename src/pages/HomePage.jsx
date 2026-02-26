@@ -43,11 +43,12 @@ export default function HomePage() {
         service: null,
         city: null,
         price: null,
+        origin: null,
     });
 
     const handleFilterChange = (key, value) => {
         if (key === 'clear') {
-            setFilters({ search: null, ethnicity: null, service: null, city: null, price: null });
+            setFilters({ search: null, ethnicity: null, service: null, city: null, price: null, origin: null });
             return;
         }
         setFilters(prev => ({ ...prev, [key]: value }));
@@ -68,6 +69,7 @@ export default function HomePage() {
             if (filters.service && !ad.serviceTypes?.includes(filters.service)) return false;
             if (filters.city && ad.city !== filters.city) return false;
             if (filters.price && ad.priceRange !== filters.price) return false;
+            if (filters.origin && ad.origin !== filters.origin) return false;
             return true;
         });
     }, [ads, filters]);

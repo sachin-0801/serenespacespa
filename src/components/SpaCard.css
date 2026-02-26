@@ -152,6 +152,19 @@
     color: var(--text-muted);
 }
 
+.spa-card__24x7 {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-left: 8px;
+    padding: 2px 6px;
+    background: rgba(143, 173, 150, 0.15);
+    color: var(--sage-dark);
+    border-radius: var(--radius-sm);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
 /* Tags */
 .spa-card__tags {
     display: flex;

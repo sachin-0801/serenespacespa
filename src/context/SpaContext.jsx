@@ -16,6 +16,7 @@ const SEED_ADS = [
         rating: 4.9,
         reviews: 128,
         createdAt: new Date('2024-01-15').toISOString(),
+        origin: 'Foreign',
     },
     {
         id: '2',
@@ -30,6 +31,7 @@ const SEED_ADS = [
         rating: 4.7,
         reviews: 94,
         createdAt: new Date('2024-02-01').toISOString(),
+        origin: 'Foreign',
     },
     {
         id: '3',
@@ -44,6 +46,7 @@ const SEED_ADS = [
         rating: 4.8,
         reviews: 211,
         createdAt: new Date('2024-01-08').toISOString(),
+        origin: 'India',
     },
     {
         id: '4',
@@ -58,6 +61,7 @@ const SEED_ADS = [
         rating: 4.6,
         reviews: 73,
         createdAt: new Date('2024-03-10').toISOString(),
+        origin: 'Foreign',
     },
     {
         id: '5',
@@ -72,6 +76,7 @@ const SEED_ADS = [
         rating: 4.5,
         reviews: 56,
         createdAt: new Date('2024-02-20').toISOString(),
+        origin: 'Foreign',
     },
     {
         id: '6',
@@ -86,6 +91,7 @@ const SEED_ADS = [
         rating: 4.8,
         reviews: 142,
         createdAt: new Date('2024-01-28').toISOString(),
+        origin: 'India',
     },
 ];
 
@@ -93,7 +99,11 @@ export function SpaProvider({ children }) {
     const [ads, setAds] = useState(() => {
         try {
             const stored = localStorage.getItem('serene_ads');
-            return stored ? JSON.parse(stored) : SEED_ADS;
+            if (stored) {
+                const parsed = JSON.parse(stored);
+                return parsed.map(ad => ({ ...ad, origin: ad.origin || 'India' }));
+            }
+            return SEED_ADS;
         } catch {
             return SEED_ADS;
         }

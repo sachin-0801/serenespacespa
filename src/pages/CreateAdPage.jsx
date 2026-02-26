@@ -6,6 +6,7 @@ import './CreateAdPage.css';
 const ETHNICITY_OPTIONS = ['Thai', 'Balinese', 'Ayurvedic', 'Swedish', 'Japanese', 'Deep Tissue'];
 const SERVICE_OPTIONS = ['Massage', 'Body Wrap', 'Facial', 'Stone Therapy', 'Aromatherapy'];
 const PRICE_OPTIONS = ['Budget', 'Mid-range', 'Luxury'];
+const ORIGIN_OPTIONS = ['India', 'Foreign'];
 
 const EMPTY_FORM = {
     name: '',
@@ -16,6 +17,7 @@ const EMPTY_FORM = {
     description: '',
     imageUrl: '',
     priceRange: '',
+    origin: '',
 };
 
 export default function CreateAdPage() {
@@ -43,6 +45,7 @@ export default function CreateAdPage() {
                     description: existing.description || '',
                     imageUrl: existing.imageUrl || '',
                     priceRange: existing.priceRange || '',
+                    origin: existing.origin || '',
                 });
             }
         }
@@ -58,6 +61,7 @@ export default function CreateAdPage() {
         if (form.serviceTypes.length === 0) e.serviceTypes = 'Select at least one service';
         if (!form.description.trim()) e.description = 'Description is required';
         if (!form.priceRange) e.priceRange = 'Please select a price range';
+        if (!form.origin) e.origin = 'Please select origin (India/Foreign)';
         return e;
     };
 
@@ -232,19 +236,36 @@ export default function CreateAdPage() {
                         {errors.serviceTypes && <span className="form-error">{errors.serviceTypes}</span>}
                     </div>
 
-                    {/* Price Range */}
-                    <div className="form-group" style={{ maxWidth: 320 }}>
-                        <label className="form-label" htmlFor="ad-price">Price Range *</label>
-                        <select
-                            id="ad-price"
-                            className={`form-select ${errors.priceRange ? 'form-input--error' : ''}`}
-                            value={form.priceRange}
-                            onChange={e => handleChange('priceRange', e.target.value)}
-                        >
-                            <option value="">Select price tier…</option>
-                            {PRICE_OPTIONS.map(o => <option key={o} value={o}>{o}</option>)}
-                        </select>
-                        {errors.priceRange && <span className="form-error">{errors.priceRange}</span>}
+                    {/* Price Range & Origin */}
+                    <div className="form-row">
+                        <div className="form-group" style={{ maxWidth: 320 }}>
+                            <label className="form-label" htmlFor="ad-price">Price Range *</label>
+                            <select
+                                id="ad-price"
+                                className={`form-select ${errors.priceRange ? 'form-input--error' : ''}`}
+                                value={form.priceRange}
+                                onChange={e => handleChange('priceRange', e.target.value)}
+                            >
+                                <option value="">Select price tier…</option>
+                                {PRICE_OPTIONS.map(o => <option key={o} value={o}>{o}</option>)}
+                            </select>
+                            {errors.priceRange && <span className="form-error">{errors.priceRange}</span>}
+                        </div>
+
+                        <div className="form-group" style={{ maxWidth: 320 }}>
+                            <label className="form-label" htmlFor="ad-origin">Origin *</label>
+                            <select
+                                id="ad-origin"
+                                className={`form-select ${errors.origin ? 'form-input--error' : ''}`}
+                                value={form.origin}
+                                onChange={e => handleChange('origin', e.target.value)}
+                            >
+                                <option value="">Select origin…</option>
+                                {ORIGIN_OPTIONS.map(o => <option key={o} value={o}>{o}</option>)}
+                            </select>
+                            <div className="form-hint">Is this spa service from India or Foreign?</div>
+                            {errors.origin && <span className="form-error">{errors.origin}</span>}
+                        </div>
                     </div>
 
                     {/* Description */}

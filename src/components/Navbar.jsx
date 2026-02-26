@@ -23,7 +23,7 @@ export default function Navbar() {
                 {/* Logo */}
                 <Link to="/" className="navbar__logo" onClick={() => setMenuOpen(false)}>
                     <span className="navbar__logo-icon">✦</span>
-                    <span className="navbar__logo-text">SereneSpace</span>
+                    <span className="navbar__logo-text">The Prince Spa</span>
                 </Link>
 
                 {/* Desktop Nav */}

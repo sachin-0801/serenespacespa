@@ -85,6 +85,7 @@ export default function AdminPage() {
                                         <th>Spa / Name</th>
                                         <th>City</th>
                                         <th>Style</th>
+                                        <th>Origin</th>
                                         <th>Experience</th>
                                         <th>Services</th>
                                         <th>Price</th>
@@ -112,6 +113,9 @@ export default function AdminPage() {
                                             <td>{ad.city}</td>
                                             <td>
                                                 <span className="tag-pill tag-pill-sage">{ad.ethnicity}</span>
+                                            </td>
+                                            <td>
+                                                <span className="tag-pill tag-pill-ocean">{ad.origin}</span>
                                             </td>
                                             <td>{ad.experience} yrs</td>
                                             <td>

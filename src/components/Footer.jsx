@@ -7,7 +7,7 @@ export default function Footer() {
             <div className="container footer__inner">
                 <div className="footer__brand">
                     <Link to="/" className="footer__logo">
-                        <span>✦</span> SereneSpace
+                        <span>✦</span> The Prince Spa
                     </Link>
                     <p className="footer__tagline">
                         Elevating your wellness journey, one retreat at a time.
@@ -57,7 +57,7 @@ export default function Footer() {
             </div>
 
             <div className="footer__bottom">
-                <p>© 2025 SereneSpace. All rights reserved. Crafted with care for wellness seekers.</p>
+                <p>© 2025 The Prince Spa. All rights reserved. Crafted with care for wellness seekers.</p>
             </div>
         </footer>
     );

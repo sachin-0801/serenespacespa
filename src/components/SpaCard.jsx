@@ -7,6 +7,7 @@ const TAG_COLORS = {
     service: 'tag-pill-lavender',
     price: 'tag-pill-ocean',
     experience: 'tag-pill-mocha',
+    origin: 'tag-pill-ocean',
 };
 
 const PRICE_RANGE_EMOJI = {
@@ -76,12 +77,17 @@ export default function SpaCard({ ad, onBookNow }) {
                                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
                             </svg>
                             {ad.city}
+                            <span className="spa-card__24x7">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+                                24x7
+                            </span>
                         </p>
                     </div>
                 </div>
 
                 {/* Tags */}
                 <div className="spa-card__tags">
+                    {ad.origin && <span className={`tag-pill ${TAG_COLORS.origin}`}>{ad.origin}</span>}
                     <span className={`tag-pill ${TAG_COLORS.ethnicity}`}>{ad.ethnicity}</span>
                     {ad.serviceTypes?.slice(0, 2).map(s => (
                         <span key={s} className={`tag-pill ${TAG_COLORS.service}`}>{s}</span>

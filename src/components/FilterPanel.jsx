@@ -4,10 +4,11 @@ const ETHNICITIES = ['All', 'Thai', 'Balinese', 'Ayurvedic', 'Swedish', 'Japanes
 const SERVICE_TYPES = ['Massage', 'Body Wrap', 'Facial', 'Stone Therapy', 'Aromatherapy'];
 const CITIES = ['All Cities', 'Gurgaon', 'Mumbai', 'Bangalore', 'Delhi', 'Pune', 'Hyderabad'];
 const PRICE_RANGES = ['Budget', 'Mid-range', 'Luxury'];
+const ORIGINS = ['All Origins', 'India', 'Foreign'];
 
 export default function FilterPanel({ filters, onChange }) {
     const toggle = (key, value, isAll = false) => {
-        if (isAll || value === 'All' || value === 'All Cities') {
+        if (isAll || value === 'All' || value === 'All Cities' || value === 'All Origins') {
             onChange(key, null);
             return;
         }
@@ -81,6 +82,22 @@ export default function FilterPanel({ filters, onChange }) {
                                 onClick={() => toggle('city', c)}
                             >
                                 {c}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Origin */}
+                <div className="filter-row">
+                    <span className="filter-row__label">Origin</span>
+                    <div className="filter-row__pills">
+                        {ORIGINS.map(o => (
+                            <button
+                                key={o}
+                                className={`filter-pill ${(!filters.origin && o === 'All Origins') || filters.origin === o ? 'active' : ''}`}
+                                onClick={() => toggle('origin', o)}
+                            >
+                                {o}
                             </button>
                         ))}
                     </div>
